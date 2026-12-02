@@ -312,3 +312,7 @@ The detailed dependency map is in snapshots/quickshell-dependency-audit.txt. It 
 The largest blocker is the Omarchy-specific qs.Commons and qs.Ui QML API, which is injected by the long-running shell host. Plugins are not standalone widgets: the host owns plugin discovery, shared service instances, config persistence, bar/panel APIs, lifecycle and reload. A Voidarchy-compatible shell API/adapter is required before plugin migration.
 
 The active theme is tokyo-night. GTK4 uses a custom opaque AMOLED-black Nautilus stylesheet. XDG portal preference is Hyprland/GTK with GNOME Keyring for Secret. There are 39 user launchers; several call Omarchy helper commands or local helper scripts. omarchy-nautilus-helper and start-freellmapi are now included in the dependency review.
+
+## 18. Quickshell host contract
+
+The host-side architecture audit is documented in [QUICKSHELL_HOST_CONTRACT.md](QUICKSHELL_HOST_CONTRACT.md). It details startup/config semantics, manifest discovery and validation, plugin kinds and activation, injected/scoped APIs, bar widget registration, service lifecycle, reload behavior and the trust boundary. The key finding is that scoped QML facades are not a sandbox: third-party QML shares the Quickshell process/object environment and must be treated as trusted local code.

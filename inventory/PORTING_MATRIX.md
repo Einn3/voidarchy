@@ -134,3 +134,16 @@ Plugin runtime dependencies and the currently selected theme remain unverified.
 | P2 | Theme hooks | OmaZed hook and OWE Unix-socket refresh hook | Recreate event hooks in a Voidarchy theme workflow or omit |
 
 Detailed source and findings: snapshots/quickshell-dependency-audit.txt.
+
+## Host contract implementation gates
+
+1. Host skeleton and XDG config persistence (versioned schema, safe fallback, atomic writes).
+2. Manifest/registry discovery and validation (canonical paths, explicit plugin kinds, namespace and activation policy).
+3. Versioned plugin API with scoped facades and explicit mutation callbacks.
+4. Bar widget registry and settings metadata schema.
+5. Service lifecycle, `keepLoaded`, shutdown/reload behavior and external helper supervision under runit.
+6. Minimal compatibility modules for selected plugin imports only.
+7. Low-risk plugin ports and clean-session validation.
+8. Bitwarden/SSH-agent and Hello Lock only after separate security/session designs.
+
+See [QUICKSHELL_HOST_CONTRACT.md](QUICKSHELL_HOST_CONTRACT.md) for source-level findings and the test plan. Scoped APIs are not a QML security sandbox.
