@@ -86,3 +86,7 @@ Status legend:
 | Snapper maintenance | `/etc/snapper/configs/`, `/etc/snapper/config-templates/`, cron/logrotate | Adapt or replace snapshot lifecycle and maintenance jobs |
 | User app integration | `~/.local/share/applications/`, `~/.local/share/dbus-1/services/`, `~/.local/share/systemd/timers/` | Port launchers, D-Bus activation and timer jobs selectively |
 | Shell/session | `~/.zshrc`, `~/.zshenv`, `~/.profile`, `~/.XCompose`, GTK/XDG/audio config dirs | Inspect canonical files and remove Omarchy/systemd/Arch assumptions |
+
+## Personalized configuration path registry
+
+The exact existence/type/permission status of the following user-owned paths is recorded in `snapshots/personal-config-paths.txt`: Hyprland config, Omarchy shell JSON/TOML, Omarchy themes/plugins, and Zsh/profile startup files. These remain pending content review before porting.

@@ -1,0 +1,10 @@
+# Route 2 — personalized configuration path registry
+# Existence/type/permissions only; no contents collected.
+directory 755 /home/osiris/.config/hypr
+regular file 600 /home/osiris/.config/omarchy/shell.json
+regular file 600 /home/osiris/.config/omarchy/shell.toml
+directory 755 /home/osiris/.config/omarchy/themes
+directory 755 /home/osiris/.config/omarchy/plugins
+regular file 600 /home/osiris/.zshrc
+regular empty file 644 /home/osiris/.zshenv
+regular empty file 644 /home/osiris/.profile

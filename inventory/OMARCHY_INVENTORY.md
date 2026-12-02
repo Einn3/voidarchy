@@ -273,3 +273,11 @@ A third read-only pass recorded additional path metadata in `snapshots/third-pas
 The ESP is mounted at `/boot` as VFAT, but its contents are not readable to the unprivileged inventory process because of mount permissions. Its file-level inventory remains outstanding and would require a narrowly scoped privileged read-only listing. No privileged command was run.
 
 Metadata for `/etc/fstab`, `/etc/crypttab`, locale, hostname, resolver and related top-level files was recorded; their contents were deliberately not read. NetworkManager connection profiles, cryptsetup key stores, package-manager GPG private state, browser profiles and application credential stores were excluded.
+
+## 13. Registered personalized configuration paths
+
+The paths listed in `snapshots/personal-config-paths.txt` are now registered for the next content/dependency audit. This is a path registry only: no configuration contents were copied or inspected in this step. The registry records existence and filesystem type/permissions for:
+- `~/.config/hypr/`
+- `~/.config/omarchy/shell.json` and `shell.toml`
+- `~/.config/omarchy/themes/` and `plugins/`
+- `~/.zshrc`, `~/.zshenv`, and `~/.profile`
