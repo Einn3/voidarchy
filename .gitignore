@@ -1,0 +1,25 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+.secrets/
+**/secrets/
+**/credentials/
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+id_ecdsa
+authorized_keys
+known_hosts
+
+# Local runtime and editor files
+.DS_Store
+*.swp
+*.swo
+*~
+*.bak
+*.old
+__pycache__/

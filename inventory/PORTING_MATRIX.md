@@ -1,0 +1,56 @@
+# Omarchy → Voidarchy porting matrix
+
+Status legend:
+- **Port** — user functionality/configuration should be preserved.
+- **Adapt** — same purpose, different implementation or service manager.
+- **Inspect** — inventory exists, but canonical config or behavior still needs review.
+- **Decision** — optional feature; decide before implementation.
+
+| Area | Source of truth | Action | Voidarchy notes |
+|---|---|---|---|
+| Base OS | Omarchy 4.5.0 / Arch | Adapt | Void base + runit; no in-place conversion |
+| Package set | pacman + AUR + mise snapshots | Inspect | Map packages to xbps, xbps-src, mise, pip/npm/bun as appropriate |
+| Hyprland | `~/.config/hypr/*.lua` | Port | Preserve current Lua layout and bindings; review Omarchy-specific calls |
+| Quickshell shell | `/usr/share/omarchy/shell` | Adapt | Omarchy shell APIs are not assumed portable; decide upstream shell vs independent shell |
+| Quickshell settings | `~/.config/omarchy/shell.json`, `shell.toml` | Inspect | Extract user choices without copying backup files |
+| Quickshell plugins | `~/.config/omarchy/plugins/` | Port/adapt | Audit each plugin dependency and Omarchy API usage |
+| Themes/fonts | Omarchy theme data + user configs | Inspect | Preserve user themes; replace Omarchy theme hooks |
+| NetworkManager | NM drop-ins | Port | Keep NetworkManager; use iwd backend if compatible |
+| iwd | enabled service | Adapt | Void runit service |
+| DNS | systemd-resolved DoT/cache | Decision | Choose a maintained resolver supporting desired encrypted DNS/cache behavior |
+| Firewall | UFW | Adapt | Keep firewall policy; select supported Void integration and retain LocalSend TCP/UDP 53317 |
+| TCP tuning | sysctl BBR + FQ | Port | Verify kernel support and persist via sysctl |
+| Btrfs | root/home subvolumes | Port | Keep Btrfs layout if desired; plan snapshots, scrub and TRIM |
+| LUKS2 | encrypted root | Adapt | Design initramfs unlock and key handling for Void |
+| Bootloader | Limine + UKI + Plymouth | Decision | Rebuild boot flow for Void; verify TPM measurement and recovery path |
+| TPM | TPM 2.0 | Decision | Preserve only after a recoverable unlock design is tested |
+| zram | 31.2 GiB zstd | Adapt | Configure with Void-supported service/init integration |
+| OOM | systemd-oomd | Adapt | Choose runit-compatible pressure/OOM policy |
+| CPU scheduler | BORE support; sched_ext inactive | Decision | Do not assume sched_ext is active; test kernel support first |
+| Dell power/thermal | thermald, PPD, SMBIOS | Adapt | Preserve only verified working controls |
+| Tailscale | system service | Adapt | runit service; keep local SSH access as fallback |
+| SSH / Bitwarden | Bitwarden CLI plugin + agent socket | Adapt | Rebuild agent startup and offline local-key fallback; never commit keys |
+| MPD + Discord RPC | user services + socket-discovery wrapper | Adapt | Replace user-unit lifecycle with runit supervision/session integration |
+| Audio | PipeWire + WirePlumber | Adapt | Use Void package/service conventions; avoid running competing PulseAudio stack |
+| LocalSend | application + firewall rule | Port | Keep TCP/UDP 53317 rules |
+| Developer tools | mise snapshot | Port | Preserve versions only where useful; keep credentials out |
+| Boot measurement | custom user service/script | Inspect | Decide whether to keep the interactive startup probe after collecting its data |
+
+## Migration order
+
+1. Freeze source inventory and review canonical config files.
+2. Build a disposable Void VM with runit.
+3. Establish networking, DNS, firewall and audio.
+4. Add Hyprland login and session startup.
+5. Port Quickshell shell/settings/plugins in small groups.
+6. Add storage, encryption, bootloader and Dell hardware support.
+7. Add personal services and developer tools.
+8. Measure boot-to-interactive-desktop and validate recovery.
+9. Only then plan a separate-disk or backup-backed installation.
+
+## Open questions for later phases
+
+- Keep the Omarchy Quickshell shell and adapt its dependencies, or use a clean independent Quickshell shell?
+- Which DNS resolver should replace systemd-resolved while retaining encrypted DNS and local caching?
+- Which runit service scripts are needed for UFW, Tailscale, PipeWire, MPD and Bitwarden?
+- Keep Limine + UKI + TPM measurement, or simplify boot first and reintroduce measured boot after stable recovery?

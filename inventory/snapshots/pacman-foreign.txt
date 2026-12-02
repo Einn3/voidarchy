@@ -1,0 +1,11 @@
+blesh
+google-cloud-cli
+lightpanda-nightly-bin
+misterdownloadmanager-bin
+mpd-discord-rpc
+nautilus-code
+pake-desktop
+photocraft
+rclonefzf
+sonora
+soulseekqt

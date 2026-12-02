@@ -1,0 +1,16 @@
+akshar.radio-atlas
+harshith.system-monitor
+hello-lock
+io.github.elevate08.qs-bitwarden-cli
+io.github.sahzudin.omawall
+io.github.shivamnarkar47.omarchy-hotspot
+jim.ollama-chat
+kb2uka.port-doctor
+omaplug
+osiris.dcmcp-toggle
+osiris.lan-observatory
+osiris.media
+.osiris.media.bak.20261124193628
+.osiris.media-cover.bak.20261124193408
+vinicgobbi.clipboard
+wian47.removable-drives
