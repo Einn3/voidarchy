@@ -90,3 +90,7 @@ Status legend:
 ## Personalized configuration path registry
 
 The exact existence/type/permission status of the following user-owned paths is recorded in `snapshots/personal-config-paths.txt`: Hyprland config, Omarchy shell JSON/TOML, Omarchy themes/plugins, and Zsh/profile startup files. These remain pending content review before porting.
+
+## Shell and session integration registry
+
+Metadata for shell startup files, XCompose, environment overrides, XDG autostart, portal/GTK settings, and user script directories is recorded in `snapshots/shell-session-paths.txt`. Contents and dependencies remain pending review; no scripts were executed.

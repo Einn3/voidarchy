@@ -281,3 +281,7 @@ The paths listed in `snapshots/personal-config-paths.txt` are now registered for
 - `~/.config/omarchy/shell.json` and `shell.toml`
 - `~/.config/omarchy/themes/` and `plugins/`
 - `~/.zshrc`, `~/.zshenv`, and `~/.profile`
+
+## 14. Registered shell and session integration paths
+
+`snapshots/shell-session-paths.txt` records existence, type, permissions, and selected immediate child names for shell startup files, XCompose, environment overrides, XDG autostart, portal/GTK configuration, and user script directories. This is metadata-only; file contents have not been collected. Review before porting to distinguish shell initialization, session environment, desktop autostart, and executable helpers.

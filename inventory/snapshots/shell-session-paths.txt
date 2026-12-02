@@ -1,0 +1,58 @@
+# Route 3 — shell and session integration path registry
+# Metadata only: existence, type and permissions; no file contents collected.
+regular file 600 /home/osiris/.zshrc
+regular empty file 644 /home/osiris/.zshenv
+regular empty file 644 /home/osiris/.profile
+regular file 644 /home/osiris/.bashrc
+regular file 644 /home/osiris/.bash_profile
+regular file 644 /home/osiris/.XCompose
+directory 700 /home/osiris/.config/environment.d
+directory 755 /home/osiris/.config/autostart
+directory 755 /home/osiris/.config/xdg-desktop-portal
+directory 755 /home/osiris/.config/gtk-3.0
+directory 700 /home/osiris/.config/gtk-4.0
+directory 755 /home/osiris/.local/bin
+directory 700 /home/osiris/.local/libexec
+directory 755 /home/osiris/bin
+directory 755 /etc/xdg/autostart
+# Selected child entries (names and metadata only; hidden entries omitted).
+f 600 /home/osiris/.config/environment.d/90-superwhisper-accessibility.conf
+f 644 /home/osiris/.config/autostart/discord.desktop
+f 644 /home/osiris/.config/autostart/limine-snapper-notify.desktop
+f 644 /home/osiris/.config/autostart/mount-google.desktop
+d 755 /home/osiris/.local/bin/bin
+d 755 /home/osiris/.local/bin/lib
+d 755 /home/osiris/.local/bin/__pycache__
+f 700 /home/osiris/.local/bin/measure-boot-interactive.py
+f 700 /home/osiris/.local/bin/miunlock-vm-ssh
+f 755 /home/osiris/.local/bin/agy
+f 755 /home/osiris/.local/bin/agy.1793506624052640475.old
+f 755 /home/osiris/.local/bin/cloudflared
+f 755 /home/osiris/.local/bin/copilot
+f 755 /home/osiris/.local/bin/kbd-backlight-schedule
+f 755 /home/osiris/.local/bin/kimi
+f 755 /home/osiris/.local/bin/kiro-cli
+f 755 /home/osiris/.local/bin/miunlock-apply
+f 755 /home/osiris/.local/bin/miunlock-gui
+f 755 /home/osiris/.local/bin/ollama
+f 755 /home/osiris/.local/bin/omarchy-nautilus-helper
+f 755 /home/osiris/.local/bin/photo-sidecars
+f 755 /home/osiris/.local/bin/rtk
+f 755 /home/osiris/.local/bin/start-freellmapi
+f 755 /home/osiris/.local/bin/to-md
+f 755 /home/osiris/.local/bin/tunnel-client
+f 755 /home/osiris/.local/bin/windows-ltsc
+f 771 /home/osiris/.local/bin/freellmapi-key
+f 771 /home/osiris/.local/bin/pregunta
+l 777 /home/osiris/.local/bin/adb
+l 777 /home/osiris/.local/bin/bw
+l 777 /home/osiris/.local/bin/cine
+l 777 /home/osiris/.local/bin/cinecli
+l 777 /home/osiris/.local/bin/markitdown
+l 777 /home/osiris/.local/bin/superwhisper
+f 700 /home/osiris/.local/libexec/mpd-discord-rpc-wait-socket
+f 751 /home/osiris/bin/importar-llave-ssh-bitwarden.sh
+f 751 /home/osiris/bin/pelis-rescan.py
+f 751 /home/osiris/bin/pelis-rescan.sh
+f 755 /home/osiris/bin/mount-google.sh
+f 755 /home/osiris/bin/rclone-reauth-drive.sh
