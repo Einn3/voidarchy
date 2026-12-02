@@ -1,0 +1,201 @@
+# Additional customization path inventory
+# Directory and executable names only; no file contents, session stores or credentials.
+
+## /home/osiris/.config/hypr
+644 /home/osiris/.config/hypr/autostart.lua
+644 /home/osiris/.config/hypr/bindings.lua
+644 /home/osiris/.config/hypr/hyprland.lua
+644 /home/osiris/.config/hypr/hyprland.lua.before-single-window-border-20261124
+644 /home/osiris/.config/hypr/hyprsunset.conf
+644 /home/osiris/.config/hypr/input.lua
+644 /home/osiris/.config/hypr/looknfeel.lua
+644 /home/osiris/.config/hypr/.luarc.json
+644 /home/osiris/.config/hypr/monitors.lua
+644 /home/osiris/.config/hypr/single-window-border.lua
+644 /home/osiris/.config/hypr/xdph.conf
+
+## /home/osiris/.config/environment.d
+600 /home/osiris/.config/environment.d/90-superwhisper-accessibility.conf
+
+## /home/osiris/.config/autostart
+644 /home/osiris/.config/autostart/discord.desktop
+644 /home/osiris/.config/autostart/limine-snapper-notify.desktop
+644 /home/osiris/.config/autostart/mount-google.desktop
+
+## /home/osiris/.config/systemd/user
+640 /home/osiris/.config/systemd/user/omarchy-repo-sync.service
+644 /home/osiris/.config/systemd/user/boot-interactive-measure.service
+644 /home/osiris/.config/systemd/user/clamav-scan.service
+644 /home/osiris/.config/systemd/user/clamav-scan.timer
+644 /home/osiris/.config/systemd/user/freellmapi.service
+644 /home/osiris/.config/systemd/user/kbd-backlight-schedule.service
+644 /home/osiris/.config/systemd/user/kbd-backlight-schedule.timer
+644 /home/osiris/.config/systemd/user/miunlock-apply.service
+644 /home/osiris/.config/systemd/user/miunlock-apply.timer
+644 /home/osiris/.config/systemd/user/miunlock-gui.service
+644 /home/osiris/.config/systemd/user/miunlock-gui.timer
+644 /home/osiris/.config/systemd/user/mpd-discord-rpc.service.d/override.conf
+644 /home/osiris/.config/systemd/user/ollama.service
+644 /home/osiris/.config/systemd/user/omarchy-clamav-detection-log.service
+644 /home/osiris/.config/systemd/user/rclone-drive.service
+644 /home/osiris/.config/systemd/user/rclone-naty-drive.service
+644 /home/osiris/.config/systemd/user/rclone-reauth.service
+644 /home/osiris/.config/systemd/user/rclone-reauth.timer
+660 /home/osiris/.config/systemd/user/omarchy-repo-sync.timer
+
+## /home/osiris/.local/libexec
+700 /home/osiris/.local/libexec/mpd-discord-rpc-wait-socket
+
+## /etc/mkinitcpio.conf.d
+644 /etc/mkinitcpio.conf.d/00-omarchy-hooks.conf
+644 /etc/mkinitcpio.conf.d/i2c_hid_of_module.conf
+644 /etc/mkinitcpio.conf.d/omarchy_hooks.conf
+644 /etc/mkinitcpio.conf.d/omarchy_resume.conf
+644 /etc/mkinitcpio.conf.d/omarchy_vconsole.conf
+644 /etc/mkinitcpio.conf.d/thunderbolt_module.conf
+
+## /etc/pacman.d/hooks
+644 /etc/pacman.d/hooks/90-mkinitcpio-install.hook
+644 /etc/pacman.d/hooks/99-omarchy-limine.hook
+
+## /etc/modprobe.d
+644 /etc/modprobe.d/hid_apple.conf
+644 /etc/modprobe.d/i915-smooth.conf
+644 /etc/modprobe.d/omarchy-usb-autosuspend.conf
+
+## /etc/udev/rules.d
+644 /etc/udev/rules.d/60-omarchy-io-scheduler.rules
+644 /etc/udev/rules.d/81-ethernet-wol.rules
+
+## /etc/sysctl.d
+644 /etc/sysctl.d/90-omarchy-arp.conf
+644 /etc/sysctl.d/90-omarchy-file-watchers.conf
+644 /etc/sysctl.d/99-omarchy-network-tuning.conf
+644 /etc/sysctl.d/99-omarchy-sysctl.conf
+644 /etc/sysctl.d/99-sysrq.conf
+
+## /etc/NetworkManager/conf.d
+644 /etc/NetworkManager/conf.d/10-wifi-backend.conf
+644 /etc/NetworkManager/conf.d/20-laptop-priority.conf
+644 /etc/NetworkManager/conf.d/30-wifi-powersave.conf
+644 /etc/NetworkManager/conf.d/40-dns-systemd.conf
+644 /etc/NetworkManager/conf.d/99-unmanaged-ap0.conf
+644 /etc/NetworkManager/conf.d/omarchy-connectivity.conf
+644 /etc/NetworkManager/conf.d/omarchy-wifi-powersave.conf
+
+## /etc/profile.d
+644 /etc/profile.d/debuginfod.csh
+644 /etc/profile.d/debuginfod.sh
+644 /etc/profile.d/flatpak-bindir.sh
+644 /etc/profile.d/flatpak.csh
+644 /etc/profile.d/flatpak.sh
+644 /etc/profile.d/freetype2.sh
+644 /etc/profile.d/gawk.csh
+644 /etc/profile.d/gawk.sh
+644 /etc/profile.d/google-cloud-cli.sh
+644 /etc/profile.d/gpm.sh
+644 /etc/profile.d/jre.csh
+644 /etc/profile.d/jre.sh
+644 /etc/profile.d/locale.sh
+644 /etc/profile.d/omarchy.sh
+644 /etc/profile.d/perlbin.csh
+644 /etc/profile.d/perlbin.sh
+644 /etc/profile.d/vapoursynth.sh
+
+## /usr/local/bin
+755 /usr/local/bin/mkinitcpio
+755 /usr/local/bin/omarchy-hotspot-helper
+
+## Omarchy user configuration structure
+dir /home/osiris/.config/omarchy/branding
+dir /home/osiris/.config/omarchy/defaults
+dir /home/osiris/.config/omarchy/extensions
+dir /home/osiris/.config/omarchy/hooks
+dir /home/osiris/.config/omarchy/hooks/battery-low.d
+dir /home/osiris/.config/omarchy/hooks/font-set.d
+dir /home/osiris/.config/omarchy/hooks/post-boot.d
+dir /home/osiris/.config/omarchy/hooks/post-update.d
+dir /home/osiris/.config/omarchy/hooks/pre-refresh-pacman.d
+dir /home/osiris/.config/omarchy/hooks/theme-set.d
+dir /home/osiris/.config/omarchy/plugins
+dir /home/osiris/.config/omarchy/themed
+dir /home/osiris/.config/omarchy/themes
+file /home/osiris/.config/omarchy/language
+file /home/osiris/.config/omarchy/shell.json
+file /home/osiris/.config/omarchy/shell.toml
+### Installed plugin roots
+plugin akshar.radio-atlas
+plugin harshith.system-monitor
+plugin hello-lock
+plugin io.github.elevate08.qs-bitwarden-cli
+plugin io.github.sahzudin.omawall
+plugin io.github.shivamnarkar47.omarchy-hotspot
+plugin jim.ollama-chat
+plugin kb2uka.port-doctor
+plugin omaplug
+plugin osiris.dcmcp-toggle
+plugin osiris.lan-observatory
+plugin osiris.media
+plugin vinicgobbi.clipboard
+plugin wian47.removable-drives
+
+## Systemd system drop-in files
+
+## Systemd user global drop-in files
+
+## Selected packaged user service definitions
+mpd-discord-rpc.service
+mpd-mpris.service
+mpd.service
+mpd.socket
+omarchy-crash-watch.service
+omarchy-fcitx5.service
+omarchy-migrate-notify.service
+omarchy-recover-internal-monitor.service
+omarchy-sleep-lock.service
+omarchy-tailscale-receive.service
+pipewire-pulse.service
+pipewire-pulse.socket
+pipewire.service
+pipewire.socket
+ssh-agent.service
+ssh-agent.socket
+ssh-tpm-agent.service
+ssh-tpm-agent.socket
+wireplumber.service
+wireplumber@.service
+
+## Selected user executables
+755 /home/osiris/.local/bin/kbd-backlight-schedule
+755 /home/osiris/.local/bin/omarchy-nautilus-helper
+755 /home/osiris/.local/bin/photo-sidecars
+755 /home/osiris/.local/bin/tunnel-client
+700 /home/osiris/.local/bin/measure-boot-interactive.py
+751 /home/osiris/bin/pelis-rescan.py
+751 /home/osiris/bin/pelis-rescan.sh
+755 /home/osiris/bin/mount-google.sh
+755 /home/osiris/bin/rclone-reauth-drive.sh
+
+## Systemd system drop-in files
+644 /etc/systemd/system/clamav-clamonacc.service.d/10-monitor-only.conf
+644 /etc/systemd/system/cups-browsed.service.d/10-omarchy.conf
+644 /etc/systemd/system/docker.service.d/no-block-boot.conf
+644 /etc/systemd/system/plocate-updatedb.service.d/ac-only.conf
+644 /etc/systemd/system/proc-sys-fs-binfmt_misc.mount.d/10-omarchy-conditions.conf
+644 /etc/systemd/system/systemd-binfmt.service.d/10-eager-mount.conf
+644 /etc/systemd/system/user@.service.d/10-faster-shutdown.conf
+
+## Omarchy hook files (names only)
+/home/osiris/.config/omarchy/hooks/battery-low.d/play-warning-sound.sample
+/home/osiris/.config/omarchy/hooks/font-set.d/omazed
+/home/osiris/.config/omarchy/hooks/font-set.d/show-font-notification.sample
+/home/osiris/.config/omarchy/hooks/post-boot.d/update-neovim-plugins
+/home/osiris/.config/omarchy/hooks/post-boot.d/weather.sample
+/home/osiris/.config/omarchy/hooks/post-update.d/install-voxtype.hook
+/home/osiris/.config/omarchy/hooks/post-update.d/setup-agent.hook
+/home/osiris/.config/omarchy/hooks/post-update.d/setup-fingerprint.hook
+/home/osiris/.config/omarchy/hooks/post-update.d/show-update-notification.sample
+/home/osiris/.config/omarchy/hooks/pre-refresh-pacman.d/add-custom-repo.sample
+/home/osiris/.config/omarchy/hooks/theme-set.d/10-owe-sync
+/home/osiris/.config/omarchy/hooks/theme-set.d/omazed
+/home/osiris/.config/omarchy/hooks/theme-set.d/show-theme-notification.sample

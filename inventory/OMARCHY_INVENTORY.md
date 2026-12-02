@@ -240,3 +240,21 @@ Only filenames, package manifests, service names, and non-secret system facts ar
 3. Prior project notes about the Dell Latitude 5480, boot chain, SSH/Bitwarden, Quickshell customizations, and MPD Discord RPC.
 
 Where live output and older guide wording conflict, the live host snapshot takes precedence. Historical or not-yet-reverified details are marked as such.
+
+## 11. Additional customization paths (second pass)
+
+A second read-only pass expanded the path inventory beyond package and service state. The exact names, file types, permissions, and symlink targets are recorded in `snapshots/customization-paths.txt`; file contents were not collected.
+
+Additional areas confirmed on the live host:
+- Initramfs hooks and presets: `/etc/mkinitcpio.conf.d/`, `/etc/mkinitcpio.d/`.
+- Package-triggered boot integration: `/etc/pacman.d/hooks/` (including the Limine/mkinitcpio hook).
+- Hardware and kernel tuning: `/etc/modprobe.d/`, `/etc/udev/rules.d/`, `/etc/sysctl.d/`.
+- NetworkManager behavior: `/etc/NetworkManager/conf.d/`.
+- System-level service overrides: `/etc/systemd/system/*.service.d/` and related drop-ins.
+- User/session integration: `/etc/systemd/user/`, `~/.config/systemd/user/`, `~/.config/autostart/`, and `~/.config/environment.d/`.
+- Local executable overrides/helpers: `/usr/local/bin/`, `~/.local/bin/`, `~/.local/libexec/`, and selected scripts in `~/bin/`.
+- Omarchy command integration: `/usr/share/omarchy/bin/` and `/usr/share/omarchy/shell/` (package-owned implementation; not a user config directory).
+
+Migration implication: the port must account for more than enabled services. Pacman hooks, initramfs configuration, systemd drop-ins, autostart entries, environment.d variables, and local helper executables may each encode behavior that must be translated or intentionally discarded for Void/runit.
+
+The second pass also confirmed user-managed Omarchy hook directories under `~/.config/omarchy/hooks/` (`battery-low.d`, `font-set.d`, `post-boot.d`, `post-update.d`, `pre-refresh-pacman.d`, and `theme-set.d`). One non-sample hook file, `font-set.d/omazed`, is present; its behavior was not inspected in this path-only pass. Historical shell/plugin backups are excluded from the canonical plugin/config inventory.

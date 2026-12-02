@@ -54,3 +54,20 @@ Status legend:
 - Which DNS resolver should replace systemd-resolved while retaining encrypted DNS and local caching?
 - Which runit service scripts are needed for UFW, Tailscale, PipeWire, MPD and Bitwarden?
 - Keep Limine + UKI + TPM measurement, or simplify boot first and reintroduce measured boot after stable recovery?
+
+## Additional path findings from second inventory pass
+
+| Area | Newly confirmed source paths | Voidarchy action |
+|---|---|---|
+| Initramfs | `/etc/mkinitcpio.conf.d/`, `/etc/mkinitcpio.d/` | Adapt hooks/presets to Void's initramfs tooling; do not copy mkinitcpio config verbatim |
+| Boot package hooks | `/etc/pacman.d/hooks/` | Replace package-triggered Limine/UKI rebuild behavior with xbps hooks or explicit update procedure |
+| Kernel modules | `/etc/modprobe.d/` | Port only hardware-specific options after validating module names on Void kernel |
+| udev | `/etc/udev/rules.d/` | Port device rules; verify rule ordering and target devices |
+| sysctl | `/etc/sysctl.d/` | Port relevant kernel/network tuning and verify supported keys |
+| NetworkManager | `/etc/NetworkManager/conf.d/` | Review each drop-in; preserve iwd backend and laptop-specific behavior where supported |
+| System service overrides | `/etc/systemd/system/*/*.d/` | Translate behavior into runit service configuration or remove systemd-only tuning |
+| User session services | `~/.config/systemd/user/`, `/etc/systemd/user/` | Replace with runit supervision, XDG autostart, or session scripts as appropriate |
+| Session environment | `~/.config/environment.d/`, `/etc/profile.d/` | Move required variables to a shell/session environment mechanism |
+| Autostart | `~/.config/autostart/`, `/etc/xdg/autostart/` | Preserve only user-required desktop entries; avoid duplicate launches |
+| Local helpers | `~/.local/bin/`, `~/.local/libexec/`, `~/bin/`, `/usr/local/bin/` | Audit scripts for Omarchy/systemd/Arch assumptions before porting |
+| Omarchy user hooks | `~/.config/omarchy/hooks/*` | Adapt | Review actual active hooks; replace pacman/theme/boot event assumptions with Void-compatible triggers |
