@@ -1,0 +1,165 @@
+# Route 4 — services and automation path registry
+# Metadata only: existence, type, permissions and entry names; no unit/script contents collected or executed.
+directory 755 /home/osiris/.config/systemd/user
+directory 755 /etc/systemd/system
+directory 755 /etc/systemd/user
+directory 755 /home/osiris/.local/bin
+directory 700 /home/osiris/.local/libexec
+directory 755 /home/osiris/bin
+# Entries under /home/osiris/.config/systemd/user (max depth 2; names and metadata only).
+d 700 /home/osiris/.config/systemd/user/mpd-discord-rpc.service.d -> 
+d 755 /home/osiris/.config/systemd/user/default.target.wants -> 
+d 755 /home/osiris/.config/systemd/user/graphical-session-pre.target.wants -> 
+d 755 /home/osiris/.config/systemd/user/graphical-session.target.wants -> 
+d 755 /home/osiris/.config/systemd/user/mpd.service.wants -> 
+d 755 /home/osiris/.config/systemd/user/sockets.target.wants -> 
+d 755 /home/osiris/.config/systemd/user/timers.target.wants -> 
+f 640 /home/osiris/.config/systemd/user/omarchy-repo-sync.service -> 
+f 644 /home/osiris/.config/systemd/user/boot-interactive-measure.service -> 
+f 644 /home/osiris/.config/systemd/user/clamav-scan.service -> 
+f 644 /home/osiris/.config/systemd/user/clamav-scan.timer -> 
+f 644 /home/osiris/.config/systemd/user/freellmapi.service -> 
+f 644 /home/osiris/.config/systemd/user/kbd-backlight-schedule.service -> 
+f 644 /home/osiris/.config/systemd/user/kbd-backlight-schedule.timer -> 
+f 644 /home/osiris/.config/systemd/user/miunlock-apply.service -> 
+f 644 /home/osiris/.config/systemd/user/miunlock-apply.timer -> 
+f 644 /home/osiris/.config/systemd/user/miunlock-gui.service -> 
+f 644 /home/osiris/.config/systemd/user/miunlock-gui.timer -> 
+f 644 /home/osiris/.config/systemd/user/mpd-discord-rpc.service.d/override.conf -> 
+f 644 /home/osiris/.config/systemd/user/ollama.service -> 
+f 644 /home/osiris/.config/systemd/user/omarchy-clamav-detection-log.service -> 
+f 644 /home/osiris/.config/systemd/user/rclone-drive.service -> 
+f 644 /home/osiris/.config/systemd/user/rclone-naty-drive.service -> 
+f 644 /home/osiris/.config/systemd/user/rclone-reauth.service -> 
+f 644 /home/osiris/.config/systemd/user/rclone-reauth.timer -> 
+f 660 /home/osiris/.config/systemd/user/omarchy-repo-sync.timer -> 
+l 777 /home/osiris/.config/systemd/user/default.target.wants/mpd-mpris.service -> /usr/lib/systemd/user/mpd-mpris.service
+l 777 /home/osiris/.config/systemd/user/default.target.wants/mpd.service -> /usr/lib/systemd/user/mpd.service
+l 777 /home/osiris/.config/systemd/user/default.target.wants/pipewire-pulse.service -> /usr/lib/systemd/user/pipewire-pulse.service
+l 777 /home/osiris/.config/systemd/user/default.target.wants/pipewire-pulse.socket -> /usr/lib/systemd/user/pipewire-pulse.socket
+l 777 /home/osiris/.config/systemd/user/graphical-session-pre.target.wants/omarchy-recover-internal-monitor.service -> /usr/lib/systemd/user/omarchy-recover-internal-monitor.service
+l 777 /home/osiris/.config/systemd/user/graphical-session.target.wants/boot-interactive-measure.service -> /home/osiris/.config/systemd/user/boot-interactive-measure.service
+l 777 /home/osiris/.config/systemd/user/graphical-session.target.wants/bt-agent.service -> /usr/lib/systemd/user/bt-agent.service
+l 777 /home/osiris/.config/systemd/user/graphical-session.target.wants/omarchy-crash-watch.service -> /usr/lib/systemd/user/omarchy-crash-watch.service
+l 777 /home/osiris/.config/systemd/user/graphical-session.target.wants/omarchy-sleep-lock.service -> /usr/lib/systemd/user/omarchy-sleep-lock.service
+l 777 /home/osiris/.config/systemd/user/graphical-session.target.wants/owed.service -> /usr/lib/systemd/user/owed.service
+l 777 /home/osiris/.config/systemd/user/graphical-session.target.wants/superwhisper.service -> /usr/lib/systemd/user/superwhisper.service
+l 777 /home/osiris/.config/systemd/user/mpd.service.wants/mpd-discord-rpc.service -> /usr/lib/systemd/user/mpd-discord-rpc.service
+l 777 /home/osiris/.config/systemd/user/sockets.target.wants/ssh-tpm-agent.socket -> /usr/lib/systemd/user/ssh-tpm-agent.socket
+l 777 /home/osiris/.config/systemd/user/timers.target.wants/kbd-backlight-schedule.timer -> /home/osiris/.config/systemd/user/kbd-backlight-schedule.timer
+l 777 /home/osiris/.config/systemd/user/timers.target.wants/omarchy-repo-sync.timer -> /home/osiris/.config/systemd/user/omarchy-repo-sync.timer
+l 777 /home/osiris/.config/systemd/user/timers.target.wants/rclone-reauth.timer -> /home/osiris/.config/systemd/user/rclone-reauth.timer
+# Entries under /etc/systemd/system (max depth 2; names and metadata only).
+d 755 /etc/systemd/system/basic.target.wants -> 
+d 755 /etc/systemd/system/bluetooth.target.wants -> 
+d 755 /etc/systemd/system/clamav-clamonacc.service.d -> 
+d 755 /etc/systemd/system/cups-browsed.service.d -> 
+d 755 /etc/systemd/system/docker.service.d -> 
+d 755 /etc/systemd/system/getty.target.wants -> 
+d 755 /etc/systemd/system/graphical.target.wants -> 
+d 755 /etc/systemd/system/multi-user.target.wants -> 
+d 755 /etc/systemd/system/network-online.target.wants -> 
+d 755 /etc/systemd/system/plocate-updatedb.service.d -> 
+d 755 /etc/systemd/system/proc-sys-fs-binfmt_misc.mount.d -> 
+d 755 /etc/systemd/system/sockets.target.wants -> 
+d 755 /etc/systemd/system/sysinit.target.wants -> 
+d 755 /etc/systemd/system/systemd-binfmt.service.d -> 
+d 755 /etc/systemd/system/timers.target.wants -> 
+d 755 /etc/systemd/system/user@.service.d -> 
+f 644 /etc/systemd/system/clamav-clamonacc.service.d/10-monitor-only.conf -> 
+f 644 /etc/systemd/system/cups-browsed.service.d/10-omarchy.conf -> 
+f 644 /etc/systemd/system/docker.service.d/no-block-boot.conf -> 
+f 644 /etc/systemd/system/plocate-updatedb.service.d/ac-only.conf -> 
+f 644 /etc/systemd/system/proc-sys-fs-binfmt_misc.mount.d/10-omarchy-conditions.conf -> 
+f 644 /etc/systemd/system/systemd-binfmt.service.d/10-eager-mount.conf -> 
+f 644 /etc/systemd/system/user@.service.d/10-faster-shutdown.conf -> 
+l 777 /etc/systemd/system/autovt@.service -> /usr/lib/systemd/system/getty@.service
+l 777 /etc/systemd/system/basic.target.wants/linux-modules-cleanup.service -> /usr/lib/systemd/system/linux-modules-cleanup.service
+l 777 /etc/systemd/system/bluetooth.target.wants/bluetooth.service -> /usr/lib/systemd/system/bluetooth.service
+l 777 /etc/systemd/system/dbus-org.bluez.service -> /usr/lib/systemd/system/bluetooth.service
+l 777 /etc/systemd/system/dbus-org.freedesktop.nm-dispatcher.service -> /usr/lib/systemd/system/NetworkManager-dispatcher.service
+l 777 /etc/systemd/system/dbus-org.freedesktop.oom1.service -> /usr/lib/systemd/system/systemd-oomd.service
+l 777 /etc/systemd/system/dbus-org.freedesktop.resolve1.service -> /usr/lib/systemd/system/systemd-resolved.service
+l 777 /etc/systemd/system/dbus-org.freedesktop.thermald.service -> /usr/lib/systemd/system/thermald.service
+l 777 /etc/systemd/system/dbus-org.freedesktop.timesync1.service -> /usr/lib/systemd/system/systemd-timesyncd.service
+l 777 /etc/systemd/system/display-manager.service -> /usr/lib/systemd/system/sddm.service
+l 777 /etc/systemd/system/getty.target.wants/getty@tty1.service -> /usr/lib/systemd/system/getty@.service
+l 777 /etc/systemd/system/graphical.target.wants/power-profiles-daemon.service -> /usr/lib/systemd/system/power-profiles-daemon.service
+l 777 /etc/systemd/system/limine-snapper-watcher.service -> /usr/lib/systemd/system/limine-snapper-sync.service
+l 777 /etc/systemd/system/multi-user.target.wants/iwd.service -> /usr/lib/systemd/system/iwd.service
+l 777 /etc/systemd/system/multi-user.target.wants/limine-snapper-sync.service -> /usr/lib/systemd/system/limine-snapper-sync.service
+l 777 /etc/systemd/system/multi-user.target.wants/NetworkManager.service -> /usr/lib/systemd/system/NetworkManager.service
+l 777 /etc/systemd/system/multi-user.target.wants/remote-fs.target -> /usr/lib/systemd/system/remote-fs.target
+l 777 /etc/systemd/system/multi-user.target.wants/sshd.service -> /usr/lib/systemd/system/sshd.service
+l 777 /etc/systemd/system/multi-user.target.wants/systemd-oomd.service -> /usr/lib/systemd/system/systemd-oomd.service
+l 777 /etc/systemd/system/multi-user.target.wants/tailscaled.service -> /usr/lib/systemd/system/tailscaled.service
+l 777 /etc/systemd/system/multi-user.target.wants/thermald.service -> /usr/lib/systemd/system/thermald.service
+l 777 /etc/systemd/system/multi-user.target.wants/ufw.service -> /usr/lib/systemd/system/ufw.service
+l 777 /etc/systemd/system/NetworkManager-wait-online.service -> /dev/null
+l 777 /etc/systemd/system/network-online.target.wants/NetworkManager-wait-online.service -> /usr/lib/systemd/system/NetworkManager-wait-online.service
+l 777 /etc/systemd/system/sockets.target.wants/docker.socket -> /usr/lib/systemd/system/docker.socket
+l 777 /etc/systemd/system/sockets.target.wants/systemd-oomd.socket -> /usr/lib/systemd/system/systemd-oomd.socket
+l 777 /etc/systemd/system/sockets.target.wants/systemd-resolved-monitor.socket -> /usr/lib/systemd/system/systemd-resolved-monitor.socket
+l 777 /etc/systemd/system/sockets.target.wants/systemd-resolved-varlink.socket -> /usr/lib/systemd/system/systemd-resolved-varlink.socket
+l 777 /etc/systemd/system/sockets.target.wants/systemd-userdbd.socket -> /usr/lib/systemd/system/systemd-userdbd.socket
+l 777 /etc/systemd/system/sysinit.target.wants/systemd-resolved.service -> /usr/lib/systemd/system/systemd-resolved.service
+l 777 /etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service -> /usr/lib/systemd/system/systemd-timesyncd.service
+l 777 /etc/systemd/system/systemd-networkd-wait-online.service -> /dev/null
+l 777 /etc/systemd/system/timers.target.wants/btrfs-scrub@home.timer -> /usr/lib/systemd/system/btrfs-scrub@.timer
+l 777 /etc/systemd/system/timers.target.wants/btrfs-scrub@-.timer -> /usr/lib/systemd/system/btrfs-scrub@.timer
+l 777 /etc/systemd/system/timers.target.wants/fstrim.timer -> /usr/lib/systemd/system/fstrim.timer
+l 777 /etc/systemd/system/timers.target.wants/paccache.timer -> /usr/lib/systemd/system/paccache.timer
+l 777 /etc/systemd/system/timers.target.wants/snapper-cleanup.timer -> /usr/lib/systemd/system/snapper-cleanup.timer
+l 777 /etc/systemd/system/wpa_supplicant.service -> /dev/null
+# Entries under /etc/systemd/user (max depth 2; names and metadata only).
+d 755 /etc/systemd/user/graphical-session-pre.target.wants -> 
+d 755 /etc/systemd/user/pipewire.service.wants -> 
+d 755 /etc/systemd/user/sockets.target.wants -> 
+d 755 /etc/systemd/user/wayland-wm@hyprland.desktop.service.d -> 
+f 644 /etc/systemd/user/wayland-wm@hyprland.desktop.service.d/10-keep-shell.conf -> 
+l 777 /etc/systemd/user/graphical-session-pre.target.wants/xdg-user-dirs.service -> /usr/lib/systemd/user/xdg-user-dirs.service
+l 777 /etc/systemd/user/pipewire.service.wants/wireplumber.service -> /usr/lib/systemd/user/wireplumber.service
+l 777 /etc/systemd/user/pipewire-session-manager.service -> /usr/lib/systemd/user/wireplumber.service
+l 777 /etc/systemd/user/sockets.target.wants/gnome-keyring-daemon.socket -> /usr/lib/systemd/user/gnome-keyring-daemon.socket
+l 777 /etc/systemd/user/sockets.target.wants/p11-kit-server.socket -> /usr/lib/systemd/user/p11-kit-server.socket
+l 777 /etc/systemd/user/sockets.target.wants/pipewire-pulse.socket -> /usr/lib/systemd/user/pipewire-pulse.socket
+l 777 /etc/systemd/user/sockets.target.wants/pipewire.socket -> /usr/lib/systemd/user/pipewire.socket
+# Immediate entries under /home/osiris/.local/bin (names and metadata only).
+d 755 /home/osiris/.local/bin/bin -> 
+d 755 /home/osiris/.local/bin/lib -> 
+d 755 /home/osiris/.local/bin/__pycache__ -> 
+f 700 /home/osiris/.local/bin/measure-boot-interactive.py -> 
+f 700 /home/osiris/.local/bin/miunlock-vm-ssh -> 
+f 755 /home/osiris/.local/bin/agy -> 
+f 755 /home/osiris/.local/bin/agy.1793506624052640475.old -> 
+f 755 /home/osiris/.local/bin/cloudflared -> 
+f 755 /home/osiris/.local/bin/copilot -> 
+f 755 /home/osiris/.local/bin/kbd-backlight-schedule -> 
+f 755 /home/osiris/.local/bin/kimi -> 
+f 755 /home/osiris/.local/bin/kiro-cli -> 
+f 755 /home/osiris/.local/bin/miunlock-apply -> 
+f 755 /home/osiris/.local/bin/miunlock-gui -> 
+f 755 /home/osiris/.local/bin/ollama -> 
+f 755 /home/osiris/.local/bin/omarchy-nautilus-helper -> 
+f 755 /home/osiris/.local/bin/photo-sidecars -> 
+f 755 /home/osiris/.local/bin/rtk -> 
+f 755 /home/osiris/.local/bin/start-freellmapi -> 
+f 755 /home/osiris/.local/bin/to-md -> 
+f 755 /home/osiris/.local/bin/tunnel-client -> 
+f 755 /home/osiris/.local/bin/windows-ltsc -> 
+f 771 /home/osiris/.local/bin/freellmapi-key -> 
+f 771 /home/osiris/.local/bin/pregunta -> 
+l 777 /home/osiris/.local/bin/adb -> /home/osiris/.local/opt/platform-tools/adb
+l 777 /home/osiris/.local/bin/bw -> ../lib/node_modules/@bitwarden/cli/build/bw.js
+l 777 /home/osiris/.local/bin/cinecli -> /home/osiris/.local/share/uv/tools/cinecli/bin/cinecli
+l 777 /home/osiris/.local/bin/cine -> /home/osiris/.local/share/uv/tools/cinecli/bin/cine
+l 777 /home/osiris/.local/bin/markitdown -> /home/osiris/.local/share/uv/tools/markitdown/bin/markitdown
+l 777 /home/osiris/.local/bin/superwhisper -> /usr/bin/superwhisper
+# Immediate entries under /home/osiris/.local/libexec (names and metadata only).
+f 700 /home/osiris/.local/libexec/mpd-discord-rpc-wait-socket -> 
+# Immediate entries under /home/osiris/bin (names and metadata only).
+f 751 /home/osiris/bin/importar-llave-ssh-bitwarden.sh -> 
+f 751 /home/osiris/bin/pelis-rescan.py -> 
+f 751 /home/osiris/bin/pelis-rescan.sh -> 
+f 755 /home/osiris/bin/mount-google.sh -> 
+f 755 /home/osiris/bin/rclone-reauth-drive.sh -> 

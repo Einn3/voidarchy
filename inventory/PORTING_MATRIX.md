@@ -94,3 +94,7 @@ The exact existence/type/permission status of the following user-owned paths is 
 ## Shell and session integration registry
 
 Metadata for shell startup files, XCompose, environment overrides, XDG autostart, portal/GTK settings, and user script directories is recorded in `snapshots/shell-session-paths.txt`. Contents and dependencies remain pending review; no scripts were executed.
+
+## Services and automation registry
+
+User/system systemd directories and user helper-script directories are registered in `snapshots/services-automation-paths.txt`. The next audit must inspect unit definitions, drop-ins, timers, and referenced scripts to classify each item for runit supervision, session autostart, or replacement. No service state was changed.

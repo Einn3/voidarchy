@@ -285,3 +285,7 @@ The paths listed in `snapshots/personal-config-paths.txt` are now registered for
 ## 14. Registered shell and session integration paths
 
 `snapshots/shell-session-paths.txt` records existence, type, permissions, and selected immediate child names for shell startup files, XCompose, environment overrides, XDG autostart, portal/GTK configuration, and user script directories. This is metadata-only; file contents have not been collected. Review before porting to distinguish shell initialization, session environment, desktop autostart, and executable helpers.
+
+## 15. Registered services and automation paths
+
+`snapshots/services-automation-paths.txt` records metadata for the user and system systemd directories and the user's helper-script directories (`~/.local/bin/`, `~/.local/libexec/`, `~/bin/`). It includes immediate entries and systemd entries through depth two, with type, permissions, and symlink targets. No unit or script contents were collected or executed in this pass.
