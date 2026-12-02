@@ -303,3 +303,12 @@ runtime dependency set. A follow-up source audit must identify QML imports,
 external executables, D-Bus interfaces, Omarchy shell APIs, services and package
 dependencies before adapting plugins to Void. Do not copy the vendor Omarchy
 shell wholesale.
+
+
+## 17. Deep Quickshell and desktop dependency audit
+
+The detailed dependency map is in snapshots/quickshell-dependency-audit.txt. It covers 15 active user plugins, 296 plugin source files, the 227-file vendor shell, QML imports, helper binaries, D-Bus interfaces, environment dependencies and the main migration blockers.
+
+The largest blocker is the Omarchy-specific qs.Commons and qs.Ui QML API, which is injected by the long-running shell host. Plugins are not standalone widgets: the host owns plugin discovery, shared service instances, config persistence, bar/panel APIs, lifecycle and reload. A Voidarchy-compatible shell API/adapter is required before plugin migration.
+
+The active theme is tokyo-night. GTK4 uses a custom opaque AMOLED-black Nautilus stylesheet. XDG portal preference is Hyprland/GTK with GNOME Keyring for Secret. There are 39 user launchers; several call Omarchy helper commands or local helper scripts. omarchy-nautilus-helper and start-freellmapi are now included in the dependency review.

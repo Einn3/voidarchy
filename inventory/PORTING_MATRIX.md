@@ -113,3 +113,24 @@ User/system systemd directories and user helper-script directories are registere
 
 The detailed read-only record is inventory/snapshots/desktop-integration.txt.
 Plugin runtime dependencies and the currently selected theme remain unverified.
+
+
+## Deep desktop / Quickshell migration priorities
+
+| Priority | Component | Finding | Voidarchy strategy |
+|---|---|---|---|
+| P0 | Quickshell host contract | 15 plugins rely on qs.Commons, qs.Ui, injected APIs and shell lifecycle | Design a minimal Voidarchy host/API before porting individual plugins |
+| P0 | Quickshell packaging | Host uses Omarchy-distributed Quickshell 0.3.2 with Qt6/QML/Wayland/PAM/Polkit/PipeWire dependencies | Build/package upstream Quickshell on Void and validate exact module availability |
+| P0 | Bitwarden + SSH agent | Depends on bw, jq, curl, SSH agent, D-Bus login1, PAM/Hyprland and Omarchy setup commands | Isolate security design; replace system integration carefully; never migrate secrets through repo |
+| P0 | Hello Lock | 91 source files; PAM, Hyprland lock/session, screenshot, recovery and Omarchy helper dependencies | Treat as separate lock-screen project; port only after session-lock design |
+| P1 | Omarchy helper CLI | Many plugins call omarchy, omarchy-* and hello-* helpers | Provide explicit Voidarchy adapter commands or remove calls |
+| P1 | Omaplug | Calls Omarchy plugin list/add/remove/bar/restart APIs | Replace with Voidarchy plugin manager only if required |
+| P1 | Media / Clipboard / Removable Drives | Depend on Omarchy helpers despite otherwise portable MPRIS/PipeWire, wl-clipboard and UDisks2 APIs | Keep portable backend; replace notification, paste, audio and launcher adapters |
+| P1 | Superwhisper | Calls systemctl user service | Replace with runit service or app-owned/session lifecycle |
+| P1 | LAN Observatory | Python collector path is hard-coded under current Omarchy plugin path | Make collector path plugin-relative |
+| P1 | Themes / GTK / Portals | Active theme tokyo-night; custom GTK4 CSS; Hyprland+GTK portals; Secret=gnome-keyring | Preserve selected theme assets and GTK styling; package/configure compatible portal backends |
+| P2 | Launchers | 39 .desktop files; multiple Omarchy wrappers and local script paths | Validate every Exec/TryExec/Icon and remove Omarchy path assumptions |
+| P2 | Nautilus helper | Dispatch script depends on Foot, mise shims and many CLI utilities | Port helper and validate optional command availability individually |
+| P2 | Theme hooks | OmaZed hook and OWE Unix-socket refresh hook | Recreate event hooks in a Voidarchy theme workflow or omit |
+
+Detailed source and findings: snapshots/quickshell-dependency-audit.txt.

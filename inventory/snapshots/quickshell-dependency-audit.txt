@@ -1,0 +1,158 @@
+Quickshell and plugin dependency audit — read-only — 2026-12-02
+Source host: Omarchy 4.5.0 / Arch Linux
+Target project: Voidarchy (Void Linux + runit)
+
+RUNTIME
+- Quickshell 0.3.2, Omarchy-distributed revision 2b4501a282689792b62e94f3fb30d8f512324fe6.
+- Running command: quickshell -n -p /usr/share/omarchy/shell.
+- Main entrypoint: /usr/share/omarchy/shell/shell.qml (1,939 lines).
+- Vendor shell source inventory: 227 QML/JS/JSON/config files.
+- User plugin source inventory: 296 QML/JS/JSON files across 15 active plugin directories.
+- Quickshell package runtime dependencies on host: Qt6 base/declarative/SVG/Wayland, PipeWire, PAM, Polkit, Wayland, Mesa/DRM and supporting graphics/runtime libraries.
+- Installed QML module families include Quickshell, Bluetooth, DBusMenu, Hyprland, Io, Networking, Services, Wayland, Widgets, WindowManager and X11.
+- Other observed Qt QML imports: QtQuick, Controls, Effects, Layouts, Shapes, Window, Dialogs, Multimedia, QtQml.Models.
+- Plugin test trees add QtTest and local QML mocks; do not treat test-only imports as runtime dependencies.
+
+OMARCHY SHELL CONTRACT
+- The shell is a long-lived Quickshell host, not a collection of independent widgets.
+- shell.qml creates PluginRegistry, BarWidgetRegistry, AppLibrary, BrightnessKeys and BackgroundIntro shared instances.
+- It loads first-party plugins from $OMARCHY_PATH/shell/plugins and user plugins from ~/.config/omarchy/plugins.
+- User config is ~/.config/omarchy/shell.json; default config is $OMARCHY_PATH/config/omarchy/shell.json.
+- Plugin service lifecycle, bar widget loading, panels, configuration persistence, hot reload and API injection are owned by this host.
+- Custom QML modules are exported from /usr/share/omarchy/shell/Commons/qmldir and Ui/qmldir.
+- qs.Commons exposes singleton services/state including AudioNodes, Border, Color, I18n, InputDevices, IpcRegistry, InputMethodState, Style, UntypedInput and Util, plus ShellIpc and Translations.
+- qs.Ui exports Omarchy-specific components including BarWidget, BarIconButton, Panel, PanelController, OverlayWindow, Button, Dropdown, PopupCard, TextField, Toggle, ToggleSwitch, SpeedTestOverlay and PluginBarApi.
+- These qs.Commons / qs.Ui modules are not upstream Qt modules. Plugins importing them require the Omarchy shell API or a compatibility implementation.
+- Plugin host injects shell, manifest, bar config, registry and app-library APIs. Reimplementing only the QML components is insufficient if plugin calls rely on injected APIs.
+- Omarchy shell itself calls omarchy CLI helpers and assumes Arch/Omarchy directory layout. Avoid wholesale copying; extract only the contracts required by retained plugins.
+
+PLUGIN DEPENDENCY MAP
+1. akshar.radio-atlas 0.1.9
+   - QML/Quickshell/Hyprland; qs.Commons and qs.Ui; local model and panel.
+   - References OMARCHY_PATH, XDG_RUNTIME_DIR, XDG_CACHE_HOME, HOME; invokes omarchy-shell and omarchy-radio-atlas helper names.
+   - Check helper availability and replace theme/shell integrations.
+
+2. harshith.system-monitor 1.2.0
+   - QtQuick, Quickshell.Io, qs.Commons/Ui.
+   - Uses bash, df, free and Omarchy TUI/system-monitor launch helpers.
+   - Replace helper launch with direct application/session integration where needed.
+
+3. hello-lock 0.6.9
+   - Large plugin: 91 source files. QtQuick Effects/Shapes, Quickshell Wayland/Hyprland, Services.Pam, QtMultimedia and qs.Commons/Ui.
+   - Calls Hyprland control, PAM integration, file picker, screenshot/clipboard and numerous hello-* helpers; also assumes Omarchy lock, brightness, wake and notification helpers.
+   - Deeply coupled to Omarchy lock/session behavior. Treat as a separate security-sensitive subsystem, not a simple bar plugin. Port only after defining lock, PAM, compositor and recovery design for Void.
+
+4. io.github.elevate08.qs-bitwarden-cli 1.11.2
+   - Large plugin: 98 source files. QtQuick, Quickshell Io/Hyprland/Wayland/Services.Pam and direct Omarchy Ui import.
+   - Runtime tools referenced: bw, bash, jq, curl, ssh-agent, ssh-add, gdbus, wl-copy/wl-paste, hyprctl, ss, xdg-open and Omarchy security/setup/notification/install/bar helpers.
+   - Uses org.freedesktop.login1 PrepareForSleep; environment includes SSH_AUTH_SOCK and XDG_RUNTIME_DIR.
+   - Integrates fingerprint/FIDO2/PAM and a separate SSH-agent helper process. Keep credentials/key material out of migration inventory and Git. Rebuild service supervision and socket lifecycle for runit without changing vault behavior.
+
+5. io.github.sahzudin.omawall 0.1.1
+   - QtQuick, Quickshell.Io, qs.Commons/Ui; UFW firewall control.
+   - Validate exact privilege boundary and UFW availability on Void; do not grant broad passwordless sudo.
+
+6. io.github.shivamnarkar47.omarchy-hotspot 1.0.0
+   - QtQuick, Quickshell.Io, qs.Commons/Ui.
+   - Uses Omarchy hotspot/helper and network QR helpers, bash and wl-copy.
+   - Depends on the host network stack/AP setup. Rebuild with NetworkManager/iwd-compatible commands rather than copying Arch helper scripts.
+
+7. jim.ollama-chat 1.0.0
+   - QtQuick Controls/Effects, Quickshell Wayland/Io, qs.Commons/Ui.
+   - Uses curl against Ollama, ps, mkdir, wl-copy and omarchy-file-select.
+   - Replace file picker and Omarchy integration; retain HTTP API client behavior.
+
+8. kb2uka.port-doctor 0.2.0
+   - QtQuick Controls, Quickshell Io, qs.Commons/Ui; Python 3 helper and iproute2 ip.
+   - On-demand panel. Confirm helper script path, Python dependencies and permission model.
+
+9. omaplug 1.6.5
+   - QtQuick Controls/Layouts, Quickshell Wayland/Io, qs.Commons/Ui.
+   - Uses python3, shell tools, jq and Omarchy plugin list/add/remove/bar move/restart APIs.
+   - Omarchy plugin manager is not portable as-is; retain only if a Voidarchy plugin registry/installer contract is implemented.
+
+10. osiris.dcmcp-toggle 1.0.0
+    - QtQuick, Quickshell Io, qs.Commons/Ui; shell/bash and Desktop Commander remote command.
+    - Manifest documents npx @wonderwhy-er/desktop-commander@latest remote. Port only the process control contract and keep runtime state outside shell config.
+
+11. osiris.lan-observatory 0.1.0
+    - QtQuick Controls, Quickshell Io, qs.Commons/Ui; Python 3 collector.
+    - Collector is referenced by an absolute path under /home/osiris/.config/omarchy/plugins/osiris.lan-observatory/collector/telemetry_api.py.
+    - Replace hard-coded Omarchy path with a plugin-relative/runtime-resolved path. Preserve read-only network telemetry behavior.
+
+12. osiris.media 1.0.0
+    - QtQuick, Quickshell Services.Mpris and Services.Pipewire, qs.Commons/Ui.
+    - Uses Omarchy audio-output-volume and OSD helpers. Reimplement volume/OSD behavior through supported PipeWire/Quickshell APIs.
+
+13. superwhisper.panel 1.0.0 (directory superwhisper-panel)
+    - QtQuick, Quickshell Services.SystemTray/Io, qs.Commons/Ui.
+    - Uses systemctl and Python 3, plus wl-copy. systemd service dependency must be replaced by a runit/session integration or removed if the app owns its lifecycle.
+
+14. vinicgobbi.clipboard 0.3.1
+    - QtQuick, Quickshell Io, qs.Commons/Ui.
+    - Uses wl-paste and Omarchy clipboard-paste-file/text helper scripts; process cleanup uses pkill/setpriv.
+    - Port clipboard history/paste helpers independently of Omarchy.
+
+15. wian47.removable-drives 1.8.0
+    - QtQuick Controls/Layouts, Quickshell Io, qs.Commons/Ui.
+    - Uses UDisks2 D-Bus (org.freedesktop.UDisks2), busctl/gdbus, udisksctl, lsblk, gio, fuser and login1 sleep notification.
+    - Also calls Omarchy notifications/install/terminal helpers. Preserve UDisks2 and safe-eject semantics; replace notification/launcher integration.
+
+CROSS-CUTTING MIGRATION BLOCKERS
+- qs.Commons and qs.Ui are the largest shared compatibility surface. Build a small Voidarchy shell API/adapter first, then port widgets.
+- Omarchy CLI/helper references are pervasive. Plugins must be classified as (a) portable with a small adapter, (b) dependent on a native service, or (c) Omarchy-specific and to be replaced.
+- Quickshell itself is available as an upstream project but the host package is an Omarchy-distributed build. Void needs a reproducible package/build matching the required Qt/QML module set.
+- Replace systemd-specific controls (notably Superwhisper and login1 sleep events) with runit hooks, D-Bus signals or session lifecycle integration.
+- Keep PAM/lock/Bitwarden/SSH-agent work isolated from ordinary widget porting. Do not copy secrets or agent runtime files.
+- Validate every plugin in a clean test shell before enabling it in the real desktop session.
+
+DESKTOP INTEGRATION DETAILS
+- Active Omarchy theme: tokyo-night, identified by ~/.local/state/omarchy/current/theme.name.
+- Current theme state contains app templates for Alacritty, btop, Chromium, Claude, Fcitx5, Foot, Ghostty, Helix, Hermes, Hyprland, Kitty, Neovim, Obsidian, Pi, T3Code and VS Code, plus shell/theme assets and previews.
+- Theme source library contains 24 theme directories. Preserve tokyo-night assets and any additional theme assets intentionally selected; do not copy all generated state blindly.
+- GTK4 custom stylesheet is AMOLED black with white text, black surfaces, subtle white borders and opaque windows.
+- XDG portal preference: default=hyprland;gtk; Secret portal=gnome-keyring.
+- User icon tree has only hicolor; system icon themes include Adwaita, HighContrast and Yaru variants.
+- User launchers: 39 top-level .desktop files under ~/.local/share/applications.
+- Launcher integrations include Omarchy browser/webapp/Docker helpers, omarchy-nautilus-helper, Steam, Foot, Wine, Pake apps, AppImages, user scripts, Thunderbird and UWSM.
+- omarchy-nautilus-helper is a substantial local integration script for Nautilus; it dispatches to Foot and CLI tools (yazi, broot, dust, kondo, tokei, onefetch, bat, glow, fx, ouch, croc, rg/rga/fd/fzf, difftastic, sd, pandoc, zenity, gum, eza, etc.).
+- start-freellmapi invokes systemctl --user start freellmapi.service; translate to runit/service supervision or a user session launcher.
+- ~/.config/omarchy/hooks/theme-set.d/10-owe-sync sends a refresh message to a local Unix socket using socat.
+- ~/.config/omarchy/hooks/theme-set.d/omazed runs omaZed with the active theme; replace theme hook event integration if retaining OmaZed.
+- One launcher points to /home/osiris/Applications/Coucou.AppImage, which did not exist at inventory time. Validate before porting.
+- 39 launchers were counted in this pass; previous path-only count was not definitive.
+
+SAFETY / SCOPE
+- Read-only inspection only. No plugin was executed, enabled, disabled or modified.
+- No Quickshell restart, service restart, package installation or privileged command.
+- No contents from Bitwarden vaults, SSH keys, browser profiles, connection profiles or credentials were collected.
+- Plugin configuration values in shell.json/shell.toml were not recorded. Both files have mode 0600.
+EOF && cd /home/osiris/voidarchy && cat >> inventory/OMARCHY_INVENTORY.md <<'EOF'
+## 17. Deep Quickshell and desktop dependency audit
+
+The detailed dependency map is in snapshots/quickshell-dependency-audit.txt. It covers 15 active user plugins, 296 plugin source files, the 227-file vendor shell, QML imports, helper binaries, D-Bus interfaces, environment dependencies and the main migration blockers.
+
+The largest blocker is the Omarchy-specific qs.Commons and qs.Ui QML API, which is injected by the long-running shell host. Plugins are not standalone widgets: the host owns plugin discovery, shared service instances, config persistence, bar/panel APIs, lifecycle and reload. A Voidarchy-compatible shell API/adapter is required before plugin migration.
+
+The active theme is tokyo-night. GTK4 uses a custom opaque AMOLED-black Nautilus stylesheet. XDG portal preference is Hyprland/GTK with GNOME Keyring for Secret. There are 39 user launchers; several call Omarchy helper commands or local helper scripts. omarchy-nautilus-helper and start-freellmapi are now included in the dependency review.
+EOF && cd /home/osiris/voidarchy && cat >> inventory/PORTING_MATRIX.md <<'EOF'
+## Deep desktop / Quickshell migration priorities
+
+| Priority | Component | Finding | Voidarchy strategy |
+|---|---|---|---|
+| P0 | Quickshell host contract | 15 plugins rely on qs.Commons, qs.Ui, injected APIs and shell lifecycle | Design a minimal Voidarchy host/API before porting individual plugins |
+| P0 | Quickshell packaging | Host uses Omarchy-distributed Quickshell 0.3.2 with Qt6/QML/Wayland/PAM/Polkit/PipeWire dependencies | Build/package upstream Quickshell on Void and validate exact module availability |
+| P0 | Bitwarden + SSH agent | Depends on bw, jq, curl, SSH agent, D-Bus login1, PAM/Hyprland and Omarchy setup commands | Isolate security design; replace system integration carefully; never migrate secrets through repo |
+| P0 | Hello Lock | 91 source files; PAM, Hyprland lock/session, screenshot, recovery and Omarchy helper dependencies | Treat as separate lock-screen project; port only after session-lock design |
+| P1 | Omarchy helper CLI | Many plugins call omarchy, omarchy-* and hello-* helpers | Provide explicit Voidarchy adapter commands or remove calls |
+| P1 | Omaplug | Calls Omarchy plugin list/add/remove/bar/restart APIs | Replace with Voidarchy plugin manager only if required |
+| P1 | Media / Clipboard / Removable Drives | Depend on Omarchy helpers despite otherwise portable MPRIS/PipeWire, wl-clipboard and UDisks2 APIs | Keep portable backend; replace notification, paste, audio and launcher adapters |
+| P1 | Superwhisper | Calls systemctl user service | Replace with runit service or app-owned/session lifecycle |
+| P1 | LAN Observatory | Python collector path is hard-coded under current Omarchy plugin path | Make collector path plugin-relative |
+| P1 | Themes / GTK / Portals | Active theme tokyo-night; custom GTK4 CSS; Hyprland+GTK portals; Secret=gnome-keyring | Preserve selected theme assets and GTK styling; package/configure compatible portal backends |
+| P2 | Launchers | 39 .desktop files; multiple Omarchy wrappers and local script paths | Validate every Exec/TryExec/Icon and remove Omarchy path assumptions |
+| P2 | Nautilus helper | Dispatch script depends on Foot, mise shims and many CLI utilities | Port helper and validate optional command availability individually |
+| P2 | Theme hooks | OmaZed hook and OWE Unix-socket refresh hook | Recreate event hooks in a Voidarchy theme workflow or omit |
+
+Detailed source and findings: snapshots/quickshell-dependency-audit.txt.
+EOF && cd /home/osiris/voidarchy && git add inventory/snapshots/quickshell-dependency-audit.txt inventory/OMARCHY_INVENTORY.md inventory/PORTING_MATRIX.md && git commit -m "docs: audit Quickshell and desktop dependencies" && git push origin main && git status --short --branch
