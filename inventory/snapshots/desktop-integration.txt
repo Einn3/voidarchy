@@ -1,0 +1,75 @@
+Desktop integration inventory — read-only, 2026-12-02
+Host: Omarchy (source system for Voidarchy)
+
+THEMES
+- User Omarchy theme directory: ~/.config/omarchy/themes/ (exists; empty at inventory depth).
+- Omarchy theme library: /usr/share/omarchy/themes/
+- Theme directories: catppuccin, catppuccin-latte, ethereal, everforest,
+  flexoki-light, gruvbox, hackerman, jade-horse, kanagawa, last-horizon, lumon,
+  lupine, matte-black, miasma, nord, osaka-jade, retro-82, ristretto, rose-pine,
+  solitude, starship, tokyo-night, vantablack, white.
+- Theme assets include colors.toml and icons.theme; selected themes also include
+  Hyprland/Neovim/Chromium templates and preview/unlock images.
+- System GTK themes: Adwaita, Adwaita-dark, Default, Emacs, HighContrast.
+- Active Omarchy theme was not conclusively resolved in this pass.
+
+ICONS
+- User icon directory: ~/.local/share/icons/ contains only hicolor.
+- ~/.icons and ~/.themes do not exist.
+- /usr/share/icons contains Adwaita, AdwaitaLegacy, HighContrast, Yaru variants,
+  default and hicolor.
+- No separate user-installed icon theme was identified.
+
+GTK / XDG
+- ~/.config/gtk-3.0/: bookmarks and a backup; no gtk.css.
+- ~/.config/gtk-4.0/gtk.css: custom AMOLED-black Nautilus styling, black backgrounds,
+  white foreground, subtle borders, rounded popovers and opaque windows.
+- ~/.config/xdg-desktop-portal/hyprland-portals.conf:
+  default=hyprland;gtk; org.freedesktop.impl.portal.Secret=gnome-keyring.
+- Portal migration must preserve Hyprland portal selection and provide a compatible
+  Secret portal/keyring implementation on Void.
+
+LAUNCHERS
+- ~/.local/share/applications/: 39 top-level .desktop files.
+- Includes custom launchers for Pake apps, ChatGPT, AI clients, Immich, Portainer,
+  FreeLLM API, MiUnlock, media/viewer tools, Windows VM, games, Thunderbird,
+  Docker and the musica (rmpc) player; also Wine extension handlers.
+- Metadata-only inventory; Exec command lines were deliberately not copied.
+- Review launcher Exec/TryExec/Icon paths individually during porting. Some icons
+  are theme IDs, some are absolute paths, and some depend on Steam/Wine/Pake assets.
+
+QUICKSHELL / OMARCHY PLUGINS
+- Plugin root: ~/.config/omarchy/plugins/
+- 15 plugin directories with manifests found:
+  akshar.radio-atlas 0.1.9 (panel, bar-widget)
+  harshith.system-monitor 1.2.0 (bar-widget)
+  hello-lock 0.6.9 (service)
+  io.github.elevate08.qs-bitwarden-cli 1.11.2 (bar-widget, service)
+  io.github.sahzudin.omawall 0.1.1 (bar-widget)
+  io.github.shivamnarkar47.omarchy-hotspot 1.0.0 (bar-widget)
+  jim.ollama-chat 1.0.0 (bar-widget)
+  kb2uka.port-doctor 0.2.0 (bar-widget)
+  omaplug 1.6.5 (bar-widget)
+  osiris.dcmcp-toggle 1.0.0 (bar-widget)
+  osiris.lan-observatory 0.1.0 (bar-widget)
+  osiris.media 1.0.0 (service, bar-widget)
+  superwhisper.panel 1.0.0 (bar-widget)
+  vinicgobbi.clipboard 0.3.1 (bar-widget)
+  wian47.removable-drives 1.8.0 (bar-widget)
+- Two hidden media backup directories are excluded from the active plugin count.
+- Plugin manifests declare entry points and UI kinds, but do not provide a complete
+  external package dependency lockfile.
+- /usr/share/omarchy/shell/ is the host shell implementation; README describes a
+  long-lived Quickshell process hosting bar, panels, overlays, menus and services.
+- ~/.config/omarchy/shell.json version 1; bar keys are layout, position, transparent.
+  Disabled plugin IDs include omarchy.lock and omarchy.clipboard. Plugin settings
+  are present; their values were not collected.
+- Runtime dependency audit remains pending: inspect QML imports, executable calls,
+  DBus interfaces, system services, Omarchy IPC/API usage and package requirements
+  plugin by plugin. Do not copy Omarchy's vendor shell wholesale.
+
+SAFETY / SCOPE
+- Read-only inventory. No configuration changed, no service restarted, no packages
+  installed, and no commands from launchers/plugins executed.
+- Secrets, launcher Exec lines, plugin settings values and credential stores were
+  not collected.

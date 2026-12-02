@@ -289,3 +289,17 @@ The paths listed in `snapshots/personal-config-paths.txt` are now registered for
 ## 15. Registered services and automation paths
 
 `snapshots/services-automation-paths.txt` records metadata for the user and system systemd directories and the user's helper-script directories (`~/.local/bin/`, `~/.local/libexec/`, `~/bin/`). It includes immediate entries and systemd entries through depth two, with type, permissions, and symlink targets. No unit or script contents were collected or executed in this pass.
+
+## 16. Desktop integration registry
+
+The desktop-integration snapshot records the theme library, system/user icon
+availability, GTK/XDG portal configuration, 39 user desktop launchers, and 15
+Quickshell plugin manifests. The active theme was not conclusively resolved.
+GTK4 has a custom AMOLED Nautilus stylesheet; the portal preference is
+Hyprland/GTK with GNOME Keyring as the Secret implementation.
+
+The plugin manifests establish entry points and plugin kinds, but not a complete
+runtime dependency set. A follow-up source audit must identify QML imports,
+external executables, D-Bus interfaces, Omarchy shell APIs, services and package
+dependencies before adapting plugins to Void. Do not copy the vendor Omarchy
+shell wholesale.

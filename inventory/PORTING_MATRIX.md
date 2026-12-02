@@ -98,3 +98,18 @@ Metadata for shell startup files, XCompose, environment overrides, XDG autostart
 ## Services and automation registry
 
 User/system systemd directories and user helper-script directories are registered in `snapshots/services-automation-paths.txt`. The next audit must inspect unit definitions, drop-ins, timers, and referenced scripts to classify each item for runit supervision, session autostart, or replacement. No service state was changed.
+
+## Desktop integration findings
+
+| Area | Source inventory | Voidarchy action |
+|---|---|---|
+| Omarchy themes | /usr/share/omarchy/themes/ contains 24 theme directories and cross-app templates | Preserve selected color/theme assets; adapt generators/templates to standalone Hyprland, GTK and app configs |
+| GTK themes/icons | System Adwaita/HighContrast and Yaru icon variants; user icon tree contains only hicolor | Install equivalent theme/icon packages from Void repos; preserve custom icon assets only when actually referenced |
+| GTK styling | ~/.config/gtk-4.0/gtk.css custom AMOLED Nautilus stylesheet | Port stylesheet selectively; validate GTK4 compatibility |
+| XDG portals | Hyprland + GTK preferred; Secret portal points to GNOME Keyring | Configure compatible xdg-desktop-portal-hyprland, GTK fallback and keyring/Secret service |
+| App launchers | 39 top-level user .desktop files | Audit Exec/TryExec/Icon references; port only valid launchers and replace Arch/Omarchy paths |
+| Quickshell plugins | 15 plugin manifests under ~/.config/omarchy/plugins/ | Audit QML imports, shell APIs, D-Bus, commands and service dependencies; adapt plugin-by-plugin |
+| Omarchy shell runtime | /usr/share/omarchy/shell/, long-lived Quickshell host | Rebuild the required shell contracts independently; avoid copying the vendor shell wholesale |
+
+The detailed read-only record is inventory/snapshots/desktop-integration.txt.
+Plugin runtime dependencies and the currently selected theme remain unverified.
