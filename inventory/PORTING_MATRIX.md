@@ -71,3 +71,18 @@ Status legend:
 | Autostart | `~/.config/autostart/`, `/etc/xdg/autostart/` | Preserve only user-required desktop entries; avoid duplicate launches |
 | Local helpers | `~/.local/bin/`, `~/.local/libexec/`, `~/bin/`, `/usr/local/bin/` | Audit scripts for Omarchy/systemd/Arch assumptions before porting |
 | Omarchy user hooks | `~/.config/omarchy/hooks/*` | Adapt | Review actual active hooks; replace pacman/theme/boot event assumptions with Void-compatible triggers |
+
+## Third-pass findings
+
+| Area | Newly confirmed paths | Voidarchy action |
+|---|---|---|
+| Kernel install | `/etc/kernel/cmdline`, `/usr/lib/kernel/install.d/` | Replace systemd/kernel-install + mkinitcpio integration with the chosen Void kernel/initramfs/boot update workflow |
+| ESP | `/boot` (VFAT; contents inaccessible to unprivileged listing) | Inspect read-only with narrowly scoped privilege before boot migration |
+| SSH daemon | `/etc/ssh/sshd_config.d/99-archlinux.conf` | Review effective sshd settings; translate only intentional policy |
+| Global autostart | `/etc/xdg/autostart/` | Decide which desktop services to retain; prevent duplicate user/system launches |
+| tmpfiles | `/etc/tmpfiles.d/omarchy-nopasswd-sudo.conf`, `omarchy-zswap.conf` | Review security impact and actual runtime effect; never port sudo policy blindly |
+| Device services | `/etc/bluetooth/`, `/etc/thermald/`, `/etc/docker/daemon.json` | Adapt service configuration to Void packages/runit |
+| Desktop policy | `/usr/share/polkit-1/rules.d/`, `/etc/dbus-1/system.d/` | Preserve only required authorization and D-Bus policy |
+| Snapper maintenance | `/etc/snapper/configs/`, `/etc/snapper/config-templates/`, cron/logrotate | Adapt or replace snapshot lifecycle and maintenance jobs |
+| User app integration | `~/.local/share/applications/`, `~/.local/share/dbus-1/services/`, `~/.local/share/systemd/timers/` | Port launchers, D-Bus activation and timer jobs selectively |
+| Shell/session | `~/.zshrc`, `~/.zshenv`, `~/.profile`, `~/.XCompose`, GTK/XDG/audio config dirs | Inspect canonical files and remove Omarchy/systemd/Arch assumptions |

@@ -258,3 +258,18 @@ Additional areas confirmed on the live host:
 Migration implication: the port must account for more than enabled services. Pacman hooks, initramfs configuration, systemd drop-ins, autostart entries, environment.d variables, and local helper executables may each encode behavior that must be translated or intentionally discarded for Void/runit.
 
 The second pass also confirmed user-managed Omarchy hook directories under `~/.config/omarchy/hooks/` (`battery-low.d`, `font-set.d`, `post-boot.d`, `post-update.d`, `pre-refresh-pacman.d`, and `theme-set.d`). One non-sample hook file, `font-set.d/omazed`, is present; its behavior was not inspected in this path-only pass. Historical shell/plugin backups are excluded from the canonical plugin/config inventory.
+
+## 12. Third-pass paths: boot integration, security policy and desktop session
+
+A third read-only pass recorded additional path metadata in `snapshots/third-pass-paths.txt`. It found:
+- Kernel-install integration: `/etc/kernel/cmdline` and package-owned hooks in `/usr/lib/kernel/install.d/` (`mkinitcpio`, depmod, loader-entry and UKI-copy hooks).
+- SSH daemon drop-in: `/etc/ssh/sshd_config.d/99-archlinux.conf`.
+- Global XDG autostart entries under `/etc/xdg/autostart/`, including Fcitx5, accessibility, print applet, and Limine/Snapper notifications.
+- tmpfiles rules: `/etc/tmpfiles.d/omarchy-nopasswd-sudo.conf` and `/etc/tmpfiles.d/omarchy-zswap.conf`. These need a security and behavior review before any port; do not reproduce sudo policy blindly.
+- Additional integration paths: `/etc/docker/daemon.json`, Bluetooth, thermald, D-Bus system policy, Polkit vendor rules, Snapper templates/configs, cron and logrotate.
+- User session integration: local `.desktop` launchers, a user D-Bus service for Fcitx5, and systemd timer state under `~/.local/share/systemd/timers/`.
+- Selected shell/session config paths: `.zshrc`, `.zshenv`, `.profile`, `.bashrc`, `.bash_profile`, `.XCompose`, GTK, XDG portal, MPD, WirePlumber and terminal configuration directories.
+
+The ESP is mounted at `/boot` as VFAT, but its contents are not readable to the unprivileged inventory process because of mount permissions. Its file-level inventory remains outstanding and would require a narrowly scoped privileged read-only listing. No privileged command was run.
+
+Metadata for `/etc/fstab`, `/etc/crypttab`, locale, hostname, resolver and related top-level files was recorded; their contents were deliberately not read. NetworkManager connection profiles, cryptsetup key stores, package-manager GPG private state, browser profiles and application credential stores were excluded.

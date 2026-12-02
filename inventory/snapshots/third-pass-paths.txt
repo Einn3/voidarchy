@@ -1,0 +1,185 @@
+# Third-pass path inventory
+# Curated path/type/permission metadata only. No contents, secrets, connection profiles, or credential stores.
+
+## /etc/kernel
+d 755 /etc/kernel/install.d -> 
+f 644 /etc/kernel/cmdline -> 
+
+## /usr/lib/kernel/install.d
+f 755 /usr/lib/kernel/install.d/50-depmod.install -> 
+f 755 /usr/lib/kernel/install.d/50-mkinitcpio.install -> 
+f 755 /usr/lib/kernel/install.d/90-loaderentry.install -> 
+f 755 /usr/lib/kernel/install.d/90-uki-copy.install -> 
+
+## /etc/ssh/sshd_config.d
+f 644 /etc/ssh/sshd_config.d/99-archlinux.conf -> 
+l 777 /etc/ssh/sshd_config.d/20-systemd-userdb.conf -> ../../../usr/lib/systemd/sshd_config.d/20-systemd-userdb.conf
+
+## /etc/xdg/autostart
+f 644 /etc/xdg/autostart/at-spi-dbus-bus.desktop -> 
+f 644 /etc/xdg/autostart/gnome-keyring-pkcs11.desktop -> 
+f 644 /etc/xdg/autostart/limine-restore-notify.desktop -> 
+f 644 /etc/xdg/autostart/limine-snapper-notify.desktop -> 
+f 644 /etc/xdg/autostart/localsearch-3.desktop -> 
+f 644 /etc/xdg/autostart/org.fcitx.Fcitx5.desktop -> 
+f 644 /etc/xdg/autostart/org.gnome.SettingsDaemon.DiskUtilityNotify.desktop -> 
+f 644 /etc/xdg/autostart/print-applet.desktop -> 
+f 644 /etc/xdg/autostart/user-dirs-update-gtk.desktop -> 
+f 644 /etc/xdg/autostart/xdg-user-dirs.desktop -> 
+
+## /etc/tmpfiles.d
+f 644 /etc/tmpfiles.d/omarchy-nopasswd-sudo.conf -> 
+f 644 /etc/tmpfiles.d/omarchy-zswap.conf -> 
+
+## /etc/binfmt.d
+
+## /etc/modules-load.d
+
+## /etc/NetworkManager/dispatcher.d
+d 755 /etc/NetworkManager/dispatcher.d/no-wait.d -> 
+d 755 /etc/NetworkManager/dispatcher.d/pre-down.d -> 
+d 755 /etc/NetworkManager/dispatcher.d/pre-up.d -> 
+
+## /etc/bluetooth
+f 644 /etc/bluetooth/input.conf -> 
+f 644 /etc/bluetooth/main.conf -> 
+f 644 /etc/bluetooth/network.conf -> 
+
+## /etc/docker
+f 644 /etc/docker/daemon.json -> 
+
+## /etc/thermald
+f 644 /etc/thermald/thermal-cpu-cdev-order.xml -> 
+f 644 /etc/thermald/thermald-features.xml -> 
+
+## /etc/cron.hourly
+f 755 /etc/cron.hourly/snapper -> 
+
+## /etc/logrotate.d
+f 644 /etc/logrotate.d/bootlog -> 
+f 644 /etc/logrotate.d/clamav -> 
+f 644 /etc/logrotate.d/cups -> 
+f 644 /etc/logrotate.d/snapper -> 
+
+## /etc/snapper/configs
+f 644 /etc/snapper/configs/root -> 
+
+## /etc/snapper/config-templates
+f 644 /etc/snapper/config-templates/omarchy -> 
+
+## /etc/dbus-1/system.d
+f 644 /etc/dbus-1/system.d/org.linuxtv.Zbar.conf -> 
+
+## /usr/share/polkit-1/rules.d
+f 644 /usr/share/polkit-1/rules.d/10-systemd-logind-root-ignore-inhibitors.rules.example -> 
+f 644 /usr/share/polkit-1/rules.d/50-default.rules -> 
+f 644 /usr/share/polkit-1/rules.d/empower.rules -> 
+f 644 /usr/share/polkit-1/rules.d/fwupd-refresh.rules -> 
+f 644 /usr/share/polkit-1/rules.d/org.freedesktop.bolt.rules -> 
+f 644 /usr/share/polkit-1/rules.d/org.freedesktop.Flatpak.rules -> 
+f 644 /usr/share/polkit-1/rules.d/org.freedesktop.fwupd.rules -> 
+f 644 /usr/share/polkit-1/rules.d/org.freedesktop.NetworkManager.rules -> 
+f 644 /usr/share/polkit-1/rules.d/org.freedesktop.upower.rules -> 
+f 644 /usr/share/polkit-1/rules.d/org.gtk.vfs.file-operations.rules -> 
+f 644 /usr/share/polkit-1/rules.d/systemd-networkd.rules -> 
+
+## /home/osiris/.local/share/applications
+d 755 /home/osiris/.local/share/applications/wine -> 
+d 755 /home/osiris/.local/share/applications/wine/Programs -> 
+f 600 /home/osiris/.local/share/applications/userapp-Thunderbird-3GI6Y3.desktop -> 
+f 600 /home/osiris/.local/share/applications/userapp-Thunderbird-XQK5Y3.desktop -> 
+f 644 /home/osiris/.local/share/applications/bat-viewer.desktop -> 
+f 644 /home/osiris/.local/share/applications/broot-folder.desktop -> 
+f 644 /home/osiris/.local/share/applications/claude-pake.desktop -> 
+f 644 /home/osiris/.local/share/applications/com.nvidia.geforcenow.desktop -> 
+f 644 /home/osiris/.local/share/applications/com.pake.abfe296.desktop -> 
+f 644 /home/osiris/.local/share/applications/coucou.desktop -> 
+f 644 /home/osiris/.local/share/applications/deepseek-pake.desktop -> 
+f 644 /home/osiris/.local/share/applications/Docker.desktop -> 
+f 644 /home/osiris/.local/share/applications/entelocker-pake.desktop -> 
+f 644 /home/osiris/.local/share/applications/foot.desktop -> 
+f 644 /home/osiris/.local/share/applications/freellmapi-start.desktop -> 
+f 644 /home/osiris/.local/share/applications/fx-viewer.desktop -> 
+f 644 /home/osiris/.local/share/applications/gemini-pake.desktop -> 
+f 644 /home/osiris/.local/share/applications/github-pake.desktop -> 
+f 644 /home/osiris/.local/share/applications/glow-viewer.desktop -> 
+f 644 /home/osiris/.local/share/applications/immich.desktop -> 
+f 644 /home/osiris/.local/share/applications/imv.desktop -> 
+f 644 /home/osiris/.local/share/applications/miunlock-gui.desktop -> 
+f 644 /home/osiris/.local/share/applications/mpv.desktop -> 
+f 644 /home/osiris/.local/share/applications/musica.desktop -> 
+f 644 /home/osiris/.local/share/applications/omarchy-browser.desktop -> 
+f 644 /home/osiris/.local/share/applications/portainer.desktop -> 
+f 644 /home/osiris/.local/share/applications/protonmail-pake.desktop -> 
+f 644 /home/osiris/.local/share/applications/qwen-pake.desktop -> 
+f 644 /home/osiris/.local/share/applications/windows-vm.desktop -> 
+f 644 /home/osiris/.local/share/applications/wine-extension-chm.desktop -> 
+f 644 /home/osiris/.local/share/applications/wine-extension-crt.desktop -> 
+f 644 /home/osiris/.local/share/applications/wine-extension-hlp.desktop -> 
+f 644 /home/osiris/.local/share/applications/wine-extension-msp.desktop -> 
+f 644 /home/osiris/.local/share/applications/wine-extension-reg.desktop -> 
+f 644 /home/osiris/.local/share/applications/wine-extension-vbs.desktop -> 
+f 644 /home/osiris/.local/share/applications/yazi-folder.desktop -> 
+f 744 /home/osiris/.local/share/applications/NVIDIA GeForce NOW -> 
+f 755 /home/osiris/.local/share/applications/Left 4 Dead 2.desktop -> 
+f 755 /home/osiris/.local/share/applications/METAL GEAR RISING REVENGEANCE.desktop -> 
+f 755 /home/osiris/.local/share/applications/Resident Evil 5.desktop -> 
+f 755 /home/osiris/.local/share/applications/Whatsapp.desktop -> 
+f 755 /home/osiris/.local/share/applications/YT Music.desktop -> 
+
+## /home/osiris/.local/share/dbus-1/services
+f 644 /home/osiris/.local/share/dbus-1/services/org.fcitx.Fcitx5.service -> 
+
+## /home/osiris/.local/share/systemd/timers
+f 644 /home/osiris/.local/share/systemd/timers/stamp-clamav-scan.timer -> 
+f 644 /home/osiris/.local/share/systemd/timers/stamp-kbd-backlight-schedule.timer -> 
+f 644 /home/osiris/.local/share/systemd/timers/stamp-omarchy-repo-sync.timer -> 
+f 644 /home/osiris/.local/share/systemd/timers/stamp-rclone-reauth.timer -> 
+
+## Selected /etc top-level file metadata (contents not read)
+regular file 644 /etc/fstab
+regular file 600 /etc/crypttab
+regular file 644 /etc/hostname
+regular file 644 /etc/hosts
+regular file 644 /etc/locale.conf
+regular file 644 /etc/vconsole.conf
+regular file 644 /etc/mkinitcpio.conf
+regular file 644 /etc/pacman.conf
+regular file 644 /etc/os-release
+symbolic link 777 /etc/resolv.conf
+../run/systemd/resolve/stub-resolv.conf
+symbolic link 777 /etc/localtime
+/usr/share/zoneinfo/America/Mexico_City
+regular file 644 /etc/shells
+regular file 644 /etc/environment
+
+## Selected user config directory names
+/home/osiris/.config/hypr
+/home/osiris/.config/omarchy
+/home/osiris/.config/autostart
+/home/osiris/.config/environment.d
+/home/osiris/.config/gtk-3.0
+/home/osiris/.config/gtk-4.0
+/home/osiris/.config/xdg-desktop-portal
+/home/osiris/.config/mpd
+/home/osiris/.config/wireplumber
+/home/osiris/.config/nvim
+/home/osiris/.config/zed
+/home/osiris/.config/alacritty
+/home/osiris/.config/foot
+/home/osiris/.config/kitty
+/home/osiris/.config/ghostty
+/home/osiris/.config/rmpc
+/home/osiris/.config/mpv
+
+## Selected home shell/config entry names
+/home/osiris/.zshrc
+/home/osiris/.zshenv
+/home/osiris/.profile
+/home/osiris/.bashrc
+/home/osiris/.bash_profile
+/home/osiris/.XCompose
+
+## Boot mount visibility
+/boot /dev/sda1 vfat rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro
+ESP is mounted at /boot but directory contents are not readable by the user (root-only FAT mount permissions).
